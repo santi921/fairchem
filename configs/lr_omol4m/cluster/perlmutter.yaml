@@ -9,7 +9,7 @@ dataloader_workers: 8
 cpus_per_task: 32
 mem_gb: 0  # whole node
 timeout_hr: 24
-account: m3278_g
+account: gen0039_g  # m3278_g ran out of GPU allocation (2026-10)
 qos: regular
 additional_parameters:
   constraint: gpu

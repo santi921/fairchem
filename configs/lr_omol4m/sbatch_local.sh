@@ -7,7 +7,7 @@
 #SBATCH -J lr_omol4m
 #SBATCH --mail-user=santiagovargas@lbl.gov
 #SBATCH --mail-type=ALL
-#SBATCH -A m3278_g
+#SBATCH -A gen0039_g
 #SBATCH -t 24:0:0
 # Fallback to submit.sh: run one arm inside a plain sbatch allocation using
 # fairchem's LOCAL launcher (torch elastic, 4 ranks). Unlike SLURM mode this
