@@ -32,7 +32,7 @@ job:
     slurm:
       account: gen0039_g
       qos: shared  # 1 GPU per array task, charged per GPU
-      mem_gb: 60
+      mem_gb: 48  # shared QOS requires exactly 32 cores per GPU; >~53 GB adds cores
       cpus_per_task: 32
       timeout_hr: ${task.timeout_hr}
       additional_parameters:
