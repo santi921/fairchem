@@ -389,6 +389,19 @@ configs/                 # Hydra YAML configs (datasets, tasks, backbone, optimi
   (fairchem resolves `job` before its unused-key check). Put run names and
   logger groups directly under `job`.
 
+## OMol25 Evaluation Gotchas
+
+- `omol25_evaluation_inputs_250915.tar.gz` holds inputs only: no reference
+  energies (no calculator, no energy in `atoms.info`). Scores come from the
+  FAIR Chemistry leaderboard, limited to 5 submissions per task per month.
+  Its file names differ from `configs/uma/benchmark/omol-*.yaml`
+  (`distance_scaling_inputs.pkl`, `ligand_pockets_inputs.pkl`).
+- `FAIRChemCalculator.from_model_checkpoint` defaults to `torch.compile`, which
+  fails with `InductorError` on CPU-only Perlmutter login nodes. Use
+  `inference_settings="traineval"` for the uncompiled fp32 training path.
+- Perlmutter's `shared` GPU QOS requires exactly 32 cores per GPU, and memory
+  above ~53 GB is converted into extra cores and rejected. Request <=48 GB.
+
 ## Dependency Compatibility
 
 - Optional packages imported by eagerly loaded `fairchem.core` modules must use
