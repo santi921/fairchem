@@ -1,0 +1,3 @@
+# UMA-S, no LR: phase 2 of uma_omol4m_nolr_direct_s0
+name: uma_nolr
+ckpt: /pscratch/sd/s/santiago/lr_experiments/202611-0210-3100-2a68/checkpoints/final/inference_ckpt.pt

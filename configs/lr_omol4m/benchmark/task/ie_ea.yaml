@@ -1,0 +1,6 @@
+# 11k single points across charge and spin states
+name: ie_ea
+recipe: fairchem.core.components.calculate.recipes.omol.ieea
+input_file: ieea_inputs.pkl
+num_array_jobs: 2
+timeout_hr: 6

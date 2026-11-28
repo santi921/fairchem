@@ -1,0 +1,6 @@
+# 15k single points (complex, ligand, pocket)
+name: ligand_pocket
+recipe: fairchem.core.components.calculate.recipes.omol.ligand_pocket
+input_file: ligand_pockets_inputs.pkl
+num_array_jobs: 4
+timeout_hr: 6

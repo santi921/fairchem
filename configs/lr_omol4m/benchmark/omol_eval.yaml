@@ -1,0 +1,52 @@
+# OMol25 evaluation tasks for the LR-OMol4M arms (inputs from
+# omol25_evaluation_inputs_250915.tar.gz). The inputs carry no reference
+# energies: upload each run's results/<task>_results.json.gz to the FAIR
+# Chemistry leaderboard (5 submissions per task per month).
+#   fairchem -c configs/lr_omol4m/benchmark/omol_eval.yaml task=ie_ea arm=uma_coul_all
+defaults:
+  - task: ie_ea
+  - arm: uma_coul_all
+  - _self_
+
+eval_root: /pscratch/sd/s/santiago/mlip_data/omol_evals
+
+calculator:
+  _target_: fairchem.core.FAIRChemCalculator.from_model_checkpoint
+  name_or_path: ${arm.ckpt}
+  task_name: omol
+  # uncompiled fp32 path, same as training-time validation; the default
+  # settings torch.compile the model
+  inference_settings: traineval
+
+job:
+  run_name: ${arm.name}_${task.name}
+  run_dir: /pscratch/sd/s/santiago/lr_experiments/benchmarks
+  device_type: CUDA
+  debug: false
+  logger: null
+  scheduler:
+    mode: SLURM
+    distributed_init_method: FILE
+    ranks_per_node: 1
+    num_array_jobs: ${task.num_array_jobs}
+    slurm:
+      account: gen0039_g
+      qos: shared  # 1 GPU per array task, charged per GPU
+      mem_gb: 60
+      cpus_per_task: 32
+      timeout_hr: ${task.timeout_hr}
+      additional_parameters:
+        constraint: gpu
+
+runner:
+  _target_: fairchem.core.components.calculate.OMolRunner
+  calculator: ${calculator}
+  input_data: ${eval_root}/${task.input_file}
+  benchmark_name: ${task.name}
+  benchmark:
+    _target_: ${task.recipe}
+    _partial_: true
+
+reducer:
+  _target_: fairchem.core.components.benchmark.OMolReducer
+  benchmark_name: ${task.name}

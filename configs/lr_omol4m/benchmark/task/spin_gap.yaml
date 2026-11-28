@@ -1,0 +1,6 @@
+# 10k single points across spin states
+name: spin_gap
+recipe: fairchem.core.components.calculate.recipes.omol.spin_gap
+input_file: spingap_inputs.pkl
+num_array_jobs: 2
+timeout_hr: 6

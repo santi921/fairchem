@@ -1,0 +1,6 @@
+# 8.2k LBFGS relaxations (fmax 0.01, <=500 steps)
+name: geom_conformers
+recipe: fairchem.core.components.calculate.recipes.omol.conformers
+input_file: geom_conformer_inputs.pkl
+num_array_jobs: 20
+timeout_hr: 12

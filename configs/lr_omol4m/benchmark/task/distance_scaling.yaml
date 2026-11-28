@@ -1,0 +1,6 @@
+# 135k single points; the recipe splits by its 5 top-level entries
+name: distance_scaling
+recipe: fairchem.core.components.calculate.recipes.omol.distance_scaling
+input_file: distance_scaling_inputs.pkl
+num_array_jobs: 5
+timeout_hr: 12

@@ -1,0 +1,3 @@
+# AllScAIP-sm, Coulomb all pairs: phase 2 (in progress until checkpoints/final exists)
+name: allscaip_coul_all
+ckpt: /pscratch/sd/s/santiago/lr_experiments/202611-2008-1245-5b69/checkpoints/final/inference_ckpt.pt
