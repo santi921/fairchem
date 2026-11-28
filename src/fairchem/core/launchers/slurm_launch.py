@@ -315,9 +315,12 @@ def slurm_launch(cfg: DictConfig, log_dir: str) -> list:
             # set a single node, or do we want the same config as the Runner or a separate JobConfig
             nodes=1,
             slurm_dependency=f"afterok:{job_id}",
+            # keep the run's extra parameters (e.g. a required --constraint);
+            # replacing them makes sites with mandatory flags reject the job
             slurm_additional_parameters={
-                "kill-on-invalid-dep": "yes"
-            },  # kill the reducer if run fails
+                **(scheduler_cfg.slurm.additional_parameters or {}),
+                "kill-on-invalid-dep": "yes",  # kill the reducer if run fails
+            },
         )
         reducer_job = executor.submit(SlurmSPMDProgram(), cfg, RunType.REDUCE)
         jobs.append(reducer_job)
