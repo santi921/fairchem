@@ -8,6 +8,7 @@ LICENSE file in the root directory of this source tree.
 from __future__ import annotations
 
 from types import SimpleNamespace
+from typing import ClassVar
 
 from omegaconf import OmegaConf
 
@@ -16,7 +17,7 @@ from fairchem.core.launchers.api import DeviceType
 
 
 class _FakeExecutor:
-    instances: list = []
+    instances: ClassVar[list] = []
 
     def __init__(self, folder, slurm_max_num_timeout):
         self.params = {}
